@@ -1,0 +1,5 @@
+{"food": {"food_id": "3003", "food_name": "Test Mystery Snack", "food_type": "Brand",
+  "brand_name": "Acme",
+  "servings": {"serving": [
+    {"serving_id": "31", "serving_description": "1 packet", "calories": "150", "protein": "2.00"}
+  ]}}}

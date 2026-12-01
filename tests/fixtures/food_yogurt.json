@@ -1,0 +1,10 @@
+{"food": {"food_id": "1001", "food_name": "Test Greek Yogurt", "food_type": "Generic",
+  "food_url": "https://example.invalid/1001",
+  "servings": {"serving": [
+    {"serving_id": "11", "serving_description": "1 cup", "metric_serving_amount": "250.000",
+     "metric_serving_unit": "g", "number_of_units": "1.000", "measurement_description": "cup",
+     "calories": "250", "protein": "25.00", "carbohydrate": "10.00", "fat": "12.50", "fiber": "0"},
+    {"serving_id": "12", "serving_description": "100 g", "metric_serving_amount": "100.000",
+     "metric_serving_unit": "g", "number_of_units": "100.000", "measurement_description": "g",
+     "calories": "100", "protein": "10.00", "carbohydrate": "4.00", "fat": "5.00", "fiber": "0"}
+  ]}}}

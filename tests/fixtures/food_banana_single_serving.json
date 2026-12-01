@@ -1,0 +1,6 @@
+{"food": {"food_id": "2002", "food_name": "Test Banana", "food_type": "Generic",
+  "servings": {"serving":
+    {"serving_id": "21", "serving_description": "1 medium", "metric_serving_amount": "120.000",
+     "metric_serving_unit": "g", "calories": "108", "protein": "1.20", "carbohydrate": "27.60",
+     "fat": "0.36", "fiber": "3.00"}
+  }}}

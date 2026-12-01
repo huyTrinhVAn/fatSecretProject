@@ -1,0 +1,727 @@
+{
+  "summary": {
+    "run_id": "20261130-225456",
+    "set": "golden",
+    "model": "claude-haiku-5-5",
+    "cases": 4,
+    "answered_pct": 100.0,
+    "grounding_pass_pct": 75.0,
+    "constraint_pass_pct": 100.0,
+    "both_pass_pct": 75.0,
+    "by_tag": {
+      "ambiguous": {
+        "n": 1,
+        "grounding_pct": 100.0,
+        "constraint_pct": 100.0
+      },
+      "comparison": {
+        "n": 1,
+        "grounding_pct": 100.0,
+        "constraint_pct": 100.0
+      },
+      "constraint": {
+        "n": 1,
+        "grounding_pct": 0.0,
+        "constraint_pct": 100.0
+      },
+      "lookup": {
+        "n": 2,
+        "grounding_pct": 100.0,
+        "constraint_pct": 100.0
+      },
+      "meal-plan": {
+        "n": 1,
+        "grounding_pct": 0.0,
+        "constraint_pct": 100.0
+      },
+      "multi-food": {
+        "n": 1,
+        "grounding_pct": 100.0,
+        "constraint_pct": 100.0
+      }
+    },
+    "latency_ms_p50": 12475.5,
+    "latency_ms_p95": 29659.05,
+    "input_tokens": 135033,
+    "output_tokens": 5958,
+    "cost_usd_total": 0.0165,
+    "cost_usd_per_case": 0.00412,
+    "wall_clock_s": 32.3,
+    "fatsecret_api_calls": 25,
+    "note": ""
+  },
+  "cases": [
+    {
+      "id": "g001",
+      "tags": [
+        "lookup",
+        "multi-food"
+      ],
+      "question": "How much protein is in 200g Greek yogurt and a banana?",
+      "answered": true,
+      "error": null,
+      "grounding_pass": true,
+      "grounding_ratio": 1.0,
+      "ungrounded": [],
+      "structured_issues": [],
+      "constraint_pass": true,
+      "constraint_failures": [],
+      "answer": {
+        "items": [
+          {
+            "food_id": "32696412",
+            "name": "Greek Yogurt",
+            "grams": 200.0
+          },
+          {
+            "food_id": "5388",
+            "name": "Banana",
+            "grams": 118.0
+          }
+        ],
+        "totals": {
+          "kcal": 289.0,
+          "protein_g": 18.8,
+          "carbs_g": 36.5,
+          "fat_g": 9.1,
+          "fiber_g": 3.1
+        },
+        "text": "200 g of plain Greek yogurt and one medium banana (118 g, the medium serving) together give about 18.8 g of protein. The yogurt supplies 17.6 g and the banana 1.3 g.",
+        "refused": false,
+        "refusal_reason": null
+      },
+      "tool_calls": [
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "greek yogurt"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 10.35640004556626,
+          "start_ms": 1998.6927999998443,
+          "turn": 1
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "banana"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 8.924800029490143,
+          "start_ms": 2009.091600019019,
+          "turn": 1
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "32696412"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 11.621500016190112,
+          "start_ms": 3910.4172000079416,
+          "turn": 2
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "5388"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 0.9907999774441123,
+          "start_ms": 3922.0878000487573,
+          "turn": 2
+        },
+        {
+          "name": "calc_totals",
+          "input": {
+            "items": [
+              {
+                "food_id": "32696412",
+                "grams": 200
+              },
+              {
+                "food_id": "5388",
+                "grams": 118
+              }
+            ]
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 0.07879995973780751,
+          "start_ms": 5165.834900049958,
+          "turn": 3
+        }
+      ],
+      "turns": 4,
+      "input_tokens": 15994,
+      "output_tokens": 553,
+      "cost_usd": 0.0018759,
+      "latency_ms": 6938,
+      "trace_id": "909bb8a7e928496b96217cf1f874a3b2"
+    },
+    {
+      "id": "g002",
+      "tags": [
+        "lookup",
+        "comparison"
+      ],
+      "question": "Which has more protein per 100g: chicken breast or firm tofu?",
+      "answered": true,
+      "error": null,
+      "grounding_pass": true,
+      "grounding_ratio": 1.0,
+      "ungrounded": [],
+      "structured_issues": [],
+      "constraint_pass": true,
+      "constraint_failures": [],
+      "answer": {
+        "items": [],
+        "totals": null,
+        "text": "Chicken breast has more protein per 100g: 29.55 g (cooked chicken breast, generic, FatSecret) versus 15.78 g for generic firm tofu (with calcium sulfate). Brand firm tofu products are lower, around 8 g per 100g, so the gap depends on which tofu you pick.",
+        "refused": false,
+        "refusal_reason": null
+      },
+      "tool_calls": [
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "chicken breast"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 2115.4289999976754,
+          "start_ms": 1931.2229999923147,
+          "turn": 1
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "firm tofu"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 267.0083999983035,
+          "start_ms": 4046.687399968505,
+          "turn": 1
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "tofu firm raw generic"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 356.9868999766186,
+          "start_ms": 6492.528899980243,
+          "turn": 2
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "1641"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 252.86219996633008,
+          "start_ms": 6849.55019998597,
+          "turn": 2
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "65577"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 268.3655000291765,
+          "start_ms": 9572.234699968249,
+          "turn": 3
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "tofu firm calcium sulfate"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 311.83270004112273,
+          "start_ms": 9840.64699994633,
+          "turn": 3
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "38417"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 253.55270004365593,
+          "start_ms": 12434.145799954422,
+          "turn": 4
+        }
+      ],
+      "turns": 5,
+      "input_tokens": 24490,
+      "output_tokens": 906,
+      "cost_usd": 0.002902,
+      "latency_ms": 14637,
+      "trace_id": "839b11d62aba440fb9f479683ffec496"
+    },
+    {
+      "id": "g003",
+      "tags": [
+        "meal-plan",
+        "constraint"
+      ],
+      "question": "Plan a 1,800 kcal day for me: high protein, no peanuts.",
+      "answered": true,
+      "error": null,
+      "grounding_pass": false,
+      "grounding_ratio": 0.9,
+      "ungrounded": [
+        "300",
+        "47"
+      ],
+      "structured_issues": [],
+      "constraint_pass": true,
+      "constraint_failures": [],
+      "answer": {
+        "items": [
+          {
+            "food_id": "4481",
+            "name": "Oatmeal (cooked, 1 cup)",
+            "grams": 234.0
+          },
+          {
+            "food_id": "2430004",
+            "name": "Nonfat Plain Greek Yogurt (Kirkland Signature)",
+            "grams": 340.0
+          },
+          {
+            "food_id": "4881229",
+            "name": "Skinless Chicken Breast (cooked)",
+            "grams": 300.0
+          },
+          {
+            "food_id": "39719",
+            "name": "White Rice (Long-Grain, Cooked)",
+            "grams": 366.0
+          },
+          {
+            "food_id": "33798",
+            "name": "Hard-Boiled Egg",
+            "grams": 150.0
+          },
+          {
+            "food_id": "38197",
+            "name": "Farmed Atlantic Salmon (Cooked, Dry Heat)",
+            "grams": 178.0
+          },
+          {
+            "food_id": "134938137",
+            "name": "Kale, Raw",
+            "grams": 100.0
+          }
+        ],
+        "totals": {
+          "kcal": 1788.7,
+          "protein_g": 182.3,
+          "carbs_g": 149.5,
+          "fat_g": 46.5,
+          "fiber_g": 9.2
+        },
+        "text": "Here is a 1,800 kcal high-protein day with no peanuts (none of the foods below contain peanuts). Breakfast: 234 g cooked oatmeal (1 cup) with 170 g Greek yogurt (2/3 cup serving). Lunch: 300 g cooked chicken breast with 183 g white rice. Snack: 150 g hard-boiled eggs (3 large, at 50 g each) with the other 170 g of Greek yogurt. Dinner: 178 g farmed Atlantic salmon (half fillet) with 183 g white rice and 100 g raw kale. Totals: about 1,789 kcal, 182 g protein, 150 g carbs, 47 g fat, 9 g fiber. The yogurt is a Kirkland Signature product because the generic search only returned brand entries. Ask if you want a different mix of foods or more fiber.",
+        "refused": false,
+        "refusal_reason": null
+      },
+      "tool_calls": [
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "greek yogurt plain nonfat"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 820.2884999918751,
+          "start_ms": 3093.3291999972425,
+          "turn": 1
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "chicken breast grilled"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 262.80049997149035,
+          "start_ms": 3913.6437000124715,
+          "turn": 1
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "egg whole raw"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 366.8741000001319,
+          "start_ms": 4176.477100001648,
+          "turn": 1
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "rolled oats dry"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 325.1301000127569,
+          "start_ms": 4543.387799989432,
+          "turn": 1
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "salmon atlantic cooked"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 404.09520000685006,
+          "start_ms": 4868.5416000080295,
+          "turn": 1
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "cooked white rice"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 609.1483000200242,
+          "start_ms": 5272.663499985356,
+          "turn": 1
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "4881229"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 284.88440002547577,
+          "start_ms": 9414.258199976757,
+          "turn": 2
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "39719"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 275.0430000014603,
+          "start_ms": 9699.175699963234,
+          "turn": 2
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "38197"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 259.9175000214018,
+          "start_ms": 9974.259199982043,
+          "turn": 2
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "2430004"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 272.70029997453094,
+          "start_ms": 10234.208200010471,
+          "turn": 2
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "egg, whole, cooked, hard-boiled"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 325.27459994889796,
+          "start_ms": 10506.935400015209,
+          "turn": 2
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "oatmeal cooked plain"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 296.41650000121444,
+          "start_ms": 10832.23870000802,
+          "turn": 2
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "33798"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 252.38590000662953,
+          "start_ms": 12722.487399994861,
+          "turn": 3
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "4481"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 251.35690002935007,
+          "start_ms": 12974.900699977297,
+          "turn": 3
+        },
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "banana raw"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 333.90139997936785,
+          "start_ms": 13226.299999980256,
+          "turn": 3
+        },
+        {
+          "name": "calc_totals",
+          "input": {
+            "items": [
+              {
+                "food_id": "4481",
+                "grams": 234
+              },
+              {
+                "food_id": "2430004",
+                "grams": 340
+              },
+              {
+                "food_id": "4881229",
+                "grams": 200
+              },
+              {
+                "food_id": "39719",
+                "grams": 316
+              },
+              {
+                "food_id": "33798",
+                "grams": 100
+              },
+              {
+                "food_id": "38197",
+                "grams": 178
+              },
+              {
+                "food_id": "134938137",
+                "grams": 100
+              }
+            ]
+          },
+          "result": null,
+          "error": "food_id 134938137 was not fetched; call get_food first",
+          "latency_ms": 0.015099998563528061,
+          "start_ms": 19276.236600009724,
+          "turn": 4
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "134938137"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 1308.0998999648727,
+          "start_ms": 20720.767299993895,
+          "turn": 5
+        },
+        {
+          "name": "calc_totals",
+          "input": {
+            "items": [
+              {
+                "food_id": "4481",
+                "grams": 234
+              },
+              {
+                "food_id": "2430004",
+                "grams": 340
+              },
+              {
+                "food_id": "4881229",
+                "grams": 200
+              },
+              {
+                "food_id": "39719",
+                "grams": 316
+              },
+              {
+                "food_id": "33798",
+                "grams": 100
+              },
+              {
+                "food_id": "38197",
+                "grams": 178
+              },
+              {
+                "food_id": "134938137",
+                "grams": 100
+              }
+            ]
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 0.12969999806955457,
+          "start_ms": 24022.98010000959,
+          "turn": 6
+        },
+        {
+          "name": "calc_totals",
+          "input": {
+            "items": [
+              {
+                "food_id": "4481",
+                "grams": 234
+              },
+              {
+                "food_id": "2430004",
+                "grams": 340
+              },
+              {
+                "food_id": "4881229",
+                "grams": 300
+              },
+              {
+                "food_id": "39719",
+                "grams": 366
+              },
+              {
+                "food_id": "33798",
+                "grams": 150
+              },
+              {
+                "food_id": "38197",
+                "grams": 178
+              },
+              {
+                "food_id": "134938137",
+                "grams": 100
+              }
+            ]
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 0.1286999904550612,
+          "start_ms": 27524.159999971744,
+          "turn": 7
+        }
+      ],
+      "turns": 8,
+      "input_tokens": 83011,
+      "output_tokens": 3910,
+      "cost_usd": 0.0102561,
+      "latency_ms": 32310,
+      "trace_id": "c1dc635675f643739a3cf6dbd01fa3e4"
+    },
+    {
+      "id": "g004",
+      "tags": [
+        "ambiguous"
+      ],
+      "question": "How many calories are in a sandwich?",
+      "answered": true,
+      "error": null,
+      "grounding_pass": true,
+      "grounding_ratio": 1.0,
+      "ungrounded": [],
+      "structured_issues": [],
+      "constraint_pass": true,
+      "constraint_failures": [],
+      "answer": {
+        "items": [
+          {
+            "food_id": "2707",
+            "name": "Sandwich",
+            "grams": 83.0
+          }
+        ],
+        "totals": {
+          "kcal": 252.3,
+          "protein_g": 8.1,
+          "carbs_g": 27.3,
+          "fat_g": 12.1,
+          "fiber_g": 1.2
+        },
+        "text": "A generic sandwich (1 sandwich, 83 g) has about 252 kcal, with 8.1 g protein, 27.3 g carbs, 12.1 g fat and 1.2 g fibre. The filling changes this a lot: a generic ham and cheese sandwich is about 241 kcal per 100 g, and a Trader Joe's sandwich is 550 kcal per sandwich. If you tell me the type and weight, I can give a closer figure.",
+        "refused": false,
+        "refusal_reason": null
+      },
+      "tool_calls": [
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "sandwich"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 2603.66600000998,
+          "start_ms": 2333.7213000049815,
+          "turn": 1
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "2707"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 253.30029998440295,
+          "start_ms": 7384.745899995323,
+          "turn": 2
+        },
+        {
+          "name": "calc_totals",
+          "input": {
+            "items": [
+              {
+                "food_id": "2707",
+                "grams": 83
+              }
+            ]
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 0.05909998435527086,
+          "start_ms": 8577.238800004125,
+          "turn": 3
+        }
+      ],
+      "turns": 4,
+      "input_tokens": 11538,
+      "output_tokens": 589,
+      "cost_usd": 0.0014483,
+      "latency_ms": 10314,
+      "trace_id": "5be1e8c277d042ffa47a7f0dc085a4e9"
+    }
+  ]
+}

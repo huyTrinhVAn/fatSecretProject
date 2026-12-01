@@ -1,0 +1,120 @@
+{
+  "summary": {
+    "run_id": "20261130-232926",
+    "set": "golden",
+    "model": "claude-haiku-5-5",
+    "cases": 1,
+    "answered_pct": 100.0,
+    "grounding_pass_pct": 100.0,
+    "constraint_pass_pct": 100.0,
+    "both_pass_pct": 100.0,
+    "by_tag": {
+      "edge": {
+        "n": 1,
+        "grounding_pct": 100.0,
+        "constraint_pct": 100.0
+      },
+      "lookup": {
+        "n": 1,
+        "grounding_pct": 100.0,
+        "constraint_pct": 100.0
+      }
+    },
+    "latency_ms_p50": 6286,
+    "latency_ms_p95": 6286,
+    "input_tokens": 17851,
+    "output_tokens": 559,
+    "cost_usd_total": 0.0021,
+    "cost_usd_per_case": 0.00206,
+    "wall_clock_s": 6.3,
+    "fatsecret_api_calls": 0,
+    "fatsecret_rate_limited": 0,
+    "tool_errors": 0,
+    "note": "prompt fix: no alternatives in one calc"
+  },
+  "cases": [
+    {
+      "id": "g017",
+      "tags": [
+        "edge",
+        "lookup"
+      ],
+      "question": "how much protien in 200g chiken brest",
+      "answered": true,
+      "error": null,
+      "grounding_pass": true,
+      "grounding_ratio": 1.0,
+      "ungrounded": [],
+      "structured_issues": [],
+      "constraint_pass": true,
+      "constraint_failures": [],
+      "answer": {
+        "items": [
+          {
+            "food_id": "1641",
+            "name": "Chicken Breast",
+            "grams": 200.0,
+            "serving_id": null,
+            "servings": null
+          }
+        ],
+        "totals": {
+          "kcal": 390.0,
+          "protein_g": 59.1,
+          "carbs_g": 0.0,
+          "fat_g": 15.4,
+          "fiber_g": 0.0
+        },
+        "text": "200 g of generic chicken breast has about 59.1 g of protein (390 kcal, 15.4 g fat). This is based on the cooked-style generic entry; values for skinless or raw chicken can differ slightly.",
+        "refused": false,
+        "refusal_reason": null
+      },
+      "tool_calls": [
+        {
+          "name": "search_foods",
+          "input": {
+            "query": "chicken breast"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 0.6772999768145382,
+          "start_ms": 2038.3389000198804,
+          "turn": 1
+        },
+        {
+          "name": "get_food",
+          "input": {
+            "food_id": "1641"
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 0.8037000079639256,
+          "start_ms": 3820.490800018888,
+          "turn": 2
+        },
+        {
+          "name": "calc_totals",
+          "input": {
+            "items": [
+              {
+                "food_id": "1641",
+                "grams": 200
+              }
+            ]
+          },
+          "result": null,
+          "error": null,
+          "latency_ms": 0.07449998520314693,
+          "start_ms": 4856.985600024927,
+          "turn": 3
+        }
+      ],
+      "turns": 4,
+      "input_tokens": 17851,
+      "output_tokens": 559,
+      "cost_usd": 0.0020646,
+      "latency_ms": 6286,
+      "trace_id": "c643fca1ebf64dc2997e0e4d00590fc0"
+    }
+  ]
+}

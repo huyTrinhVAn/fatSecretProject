@@ -1,0 +1,6 @@
+{"food": {"food_id": "4004", "food_name": "Test Almonds", "food_type": "Generic",
+  "servings": {"serving": [
+    {"serving_id": "41", "serving_description": "1 oz", "metric_serving_amount": "1.000",
+     "metric_serving_unit": "oz", "calories": "170", "protein": "6.00", "carbohydrate": "6.00",
+     "fat": "15.00"}
+  ]}}}

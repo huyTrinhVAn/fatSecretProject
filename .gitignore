@@ -1,0 +1,16 @@
+# secrets
+.env
+
+# fatsecret responses: Basic tier only allows storing food_id / serving_id long-term
+.cache/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# traces / logs
+logs/
