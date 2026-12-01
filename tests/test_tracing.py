@@ -30,3 +30,16 @@ def test_stdout_sink_truncates(tmp_path, capsys):
     tool = line["spans"][1]
     assert line["kind"] == "nutriguard_trace"
     assert tool["result"] is None and tool["result_chars"] > tracing.STDOUT_MAX_RESULT_CHARS
+
+
+def test_stdout_trace_has_no_fatsecret_nutrients():
+    from nutriguard.tracing import _compact
+    trace = {"spans": [
+        {"type": "tool", "name": "get_food", "result": {
+            "food_id": "1", "name": "Apple",
+            "servings": [{"description": "1 medium", "kcal": 95.0, "protein_g": 0.5}]}},
+        {"type": "tool", "name": "calc_totals", "result": {"totals": {"kcal": 95.0}}},
+    ]}
+    out = _compact(trace)["spans"]
+    assert "kcal" not in str(out[0]["result"]) and out[0]["result"]["name"] == "Apple"
+    assert out[1]["result"] == {"totals": {"kcal": 95.0}}

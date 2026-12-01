@@ -193,12 +193,15 @@ def cmd_sample(args) -> int:
 def cmd_agreement(args) -> int:
     with open(args.csv, encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
-        # a person's check uses "my_verdict"; a second model's uses "<model>_verdict"
-        col = next((c for c in reader.fieldnames if c.endswith("_verdict") and c != "judge_verdict"
-                    or c.startswith("my_verdict")), None)
-        rows = [r for r in reader if col and r[col].strip()]
+        # a person's check uses "my_verdict (pass/fail)"; a second model's "<model>_verdict"
+        cols = [c for c in (reader.fieldnames or [])
+                if c.startswith("my_verdict") or (c.endswith("_verdict") and c != "judge_verdict")]
+        if len(cols) != 1:
+            sys.exit(f"expected exactly one second-verdict column, found {cols or 'none'}")
+        col = cols[0]
+        rows = [r for r in reader if r[col].strip()]
     if not rows:
-        sys.exit("no rows have a second verdict filled in yet")
+        sys.exit(f"no rows have {col} filled in yet")
     who = "me" if col.startswith("my_") else col.removesuffix("_verdict")
     note = "my_note" if who == "me" else f"{who}_note"
     agree = [r for r in rows if r[col].strip().lower() == r["judge_verdict"]]

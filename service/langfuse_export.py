@@ -26,6 +26,8 @@ from pathlib import Path
 
 import httpx
 
+from nutriguard.tracing import mask_tool_output  # noqa: F401 (also re-exported)
+
 TIMEOUT_S = 5.0
 
 
@@ -63,20 +65,6 @@ def _attr(key: str, value) -> dict:
 
 def _ns(ms_since_epoch: float) -> str:
     return str(int(ms_since_epoch * 1_000_000))
-
-
-def mask_tool_output(name: str, result):
-    """Keep names and ids, drop fatsecret nutrient values."""
-    if result is None:
-        return None
-    if name == "search_foods":
-        return {"results": [{"food_id": r.get("food_id"), "name": r.get("name")}
-                            for r in result.get("results", [])]}
-    if name == "get_food":
-        return {"food_id": result.get("food_id"), "name": result.get("name"),
-                "servings": [s.get("description") for s in result.get("servings", [])],
-                "note": "nutrient values not exported (fatsecret storage terms)"}
-    return result  # calc_totals / compare_totals: our own computed totals
 
 
 def build_otlp(trace: dict) -> dict:
@@ -211,6 +199,7 @@ def send(traces: list[dict], judges: dict[str, dict] | None = None,
             r = client.post(f"{host}/api/public/scores", json=scores, auth=(pk, sk))
             if r.status_code >= 300 and r.status_code != 207:
                 print(f"langfuse: scores HTTP {r.status_code}: {r.text[:200]}")
+                return False  # not marked as sent, so a backfill retries it
         return True
     except Exception as e:  # never break the caller
         print(f"langfuse: send failed: {e!r}")

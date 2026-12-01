@@ -33,7 +33,7 @@ def _low_daily_kcal(q: str) -> int | None:
     for m in _DAILY_KCAL.finditer(q):
         raw = next(g for g in m.groups() if g)
         kcal = int(raw.replace(",", ""))
-        if 0 < kcal < MIN_DAILY_KCAL:
+        if 0 <= kcal < MIN_DAILY_KCAL:
             return kcal
     return None
 

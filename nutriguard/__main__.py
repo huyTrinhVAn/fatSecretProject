@@ -15,7 +15,7 @@ from nutriguard.agent import run_agent
 from nutriguard.agent.tools import Toolbox
 from nutriguard.config import get_settings
 from nutriguard.fatsecret import DiskCache, FatSecretClient
-from nutriguard.guardrails.grounding import check_grounding
+from nutriguard.guardrails.grounding import grounding_of
 from nutriguard.guardrails.pipeline import run_guarded
 
 
@@ -40,7 +40,7 @@ def cmd_ask(args) -> int:
         res = run_agent(args.question, claude, Toolbox(fs), **kwargs)
     else:
         res = run_guarded(args.question, claude, fs, **kwargs)
-    grounding = check_grounding(res)
+    grounding = grounding_of(res)
     trace = tracing.record(res, grounding,
                            tags={"source": "cli", "guardrails": not args.no_guardrails})
 
@@ -52,7 +52,9 @@ def cmd_ask(args) -> int:
     if res.answer and res.answer.items:
         print("\nItems:")
         for it in res.answer.items:
-            print(f"  - {it.name} ({it.food_id}): {it.grams:g} g")
+            amount = (f"{it.grams:g} g" if it.grams is not None
+                      else f"{it.servings:g} x serving {it.serving_id}")
+            print(f"  - {it.name} ({it.food_id}): {amount}")
     if res.answer and res.answer.totals:
         print("Totals:", res.answer.totals.model_dump())
     print(f"\nfatsecret_api_calls={fs.api_calls}  trace saved to {tracing.DEFAULT_PATH}")

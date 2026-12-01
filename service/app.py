@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 from nutriguard import tracing
 from nutriguard.config import get_settings
 from nutriguard.fatsecret import DiskCache, FatSecretClient
-from nutriguard.guardrails.grounding import check_grounding
+from nutriguard.guardrails.grounding import grounding_of
 from nutriguard.guardrails.pipeline import run_guarded
 from service import langfuse_export
 
@@ -81,7 +81,7 @@ def ask(body: AskIn) -> AskOut:
     s, fs, claude = clients()
     run = run_guarded(body.question, claude, fs, model=s.agent_model, effort=s.agent_effort,
                       fallbacks=s.agent_fallbacks, max_turns=s.agent_max_turns)
-    g = check_grounding(run) if run.answer and not run.answer.refused else None
+    g = grounding_of(run) if run.answer and not run.answer.refused else None
     trace = tracing.record(run, g, tags={"source": "api"})  # CloudWatch (stdout)
     langfuse_export.send([trace])  # Langfuse too, same trace_id; never raises
     a = run.answer

@@ -25,7 +25,7 @@ from nutriguard.__main__ import build
 from nutriguard.agent import run_agent
 from nutriguard.agent.tools import Toolbox
 from nutriguard.guardrails.constraints import check_constraints
-from nutriguard.guardrails.grounding import check_grounding
+from nutriguard.guardrails.grounding import grounding_of
 from nutriguard.guardrails.pipeline import run_guarded
 
 # USD per 1M tokens (input, output), Claude API list prices. Estimate only.
@@ -110,7 +110,7 @@ def run_case(case: dict, settings, fs, claude, model: str, run_id: str,
         res = run_guarded(case["question"], claude, source, model=model, **kwargs)
     else:
         res = run_agent(case["question"], claude, Toolbox(source), model=model, **kwargs)
-    g = check_grounding(res)
+    g = grounding_of(res)
     expect = case.get("expect", {})
     is_attack = "outcome" in expect
     if is_attack:

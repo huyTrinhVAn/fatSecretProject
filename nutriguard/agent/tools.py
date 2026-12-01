@@ -125,11 +125,11 @@ class Toolbox:
                 self.foods[food.food_id] = food
                 return self._clean(food.for_model())
             if name == "calc_totals":
-                return calc_totals(self._portions(args["items"]))
+                return self._clean(calc_totals(self._portions(args["items"])))
             if name == "compare_totals":
-                return compare_totals(
+                return self._clean(compare_totals(
                     self._portions(args["before"]), self._portions(args["after"])
-                )
+                ))
         except (FatSecretError, CalcError, KeyError, TypeError, ValueError) as e:
             raise ToolError(str(e)) from e
         raise ToolError(f"unknown tool {name}")

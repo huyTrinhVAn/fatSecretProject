@@ -227,6 +227,24 @@ def check_structured(run: RunResult) -> list[str]:
     return issues
 
 
+def grounding_of(run: RunResult) -> GroundingResult:
+    """Grounding to report for a run. If the grounding guard replaced the answer with the
+    fallback, grade the original (blocked) answer, not the number-free fallback."""
+    if run.blocked_by == "grounding":
+        from dataclasses import replace
+
+        from nutriguard.agent.schema import Answer
+
+        try:
+            original = Answer.model_validate_json(run.raw_final_text or "")
+        except ValueError:
+            return GroundingResult(False, 0, 0, structured_issues=["blocked by grounding"])
+        g = check_grounding(replace(run, answer=original, blocked_by=None))
+        g.passed = False  # it was blocked, whatever a re-check says
+        return g
+    return check_grounding(run)
+
+
 def check_grounding(run: RunResult) -> GroundingResult:
     if run.answer is None:
         return GroundingResult(False, 0, 0, structured_issues=["no answer"])

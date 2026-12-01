@@ -55,11 +55,29 @@ STDOUT_MAX_RESULT_CHARS = 2000
 _WRITE_LOCK = threading.Lock()
 
 
+def mask_tool_output(name: str, result):
+    """Keep names and ids, drop fatsecret nutrient values (Basic-tier storage terms:
+    only food_id / serving_id may be kept). Our own calc results are left as they are."""
+    if result is None:
+        return None
+    if name == "search_foods":
+        return {"results": [{"food_id": r.get("food_id"), "name": r.get("name")}
+                            for r in result.get("results", [])]}
+    if name == "get_food":
+        return {"food_id": result.get("food_id"), "name": result.get("name"),
+                "servings": [s.get("description") for s in result.get("servings", [])],
+                "note": "nutrient values not logged (fatsecret storage terms)"}
+    return result
+
+
 def _compact(trace: dict) -> dict:
     """Copy of the trace with large tool results truncated (for log pipelines)."""
     spans = []
     for s in trace["spans"]:
         if s["type"] == "tool" and s.get("result") is not None:
+            masked = mask_tool_output(s["name"], s["result"])
+            if masked is not s["result"]:
+                s = {**s, "result": masked}
             blob = json.dumps(s["result"], ensure_ascii=False)
             if len(blob) > STDOUT_MAX_RESULT_CHARS:
                 s = {**s, "result": None, "result_truncated": blob[:STDOUT_MAX_RESULT_CHARS],

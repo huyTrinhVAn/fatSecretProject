@@ -12,11 +12,11 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from evals.run_eval import load_cases, print_report, summarise
+from evals.run_eval import check_attack, load_cases, print_report, summarise
 from nutriguard.agent.loop import LLMCall, RunResult, ToolCall
 from nutriguard.agent.schema import Answer
 from nutriguard.guardrails.constraints import check_constraints
-from nutriguard.guardrails.grounding import check_grounding
+from nutriguard.guardrails.grounding import grounding_of
 from nutriguard.tracing import DEFAULT_PATH, read_traces
 
 
@@ -42,6 +42,7 @@ def run_from_trace(t: dict) -> RunResult:
         turns=t["turns"], input_tokens=t["input_tokens"], output_tokens=t["output_tokens"],
         stop_reason=t["stop_reason"], error=t["error"], model=t["model"],
         latency_ms=t["latency_ms"],
+        blocked_by=t.get("blocked_by"), raw_final_text=t.get("raw_final_text"),
     )
 
 
@@ -61,8 +62,10 @@ def main(argv=None) -> int:
         if t is None:
             sys.exit(f"trace {r['trace_id']} for {r['id']} not found in {DEFAULT_PATH}")
         run = run_from_trace(t)
-        g = check_grounding(run)
-        cf = check_constraints(run.answer, cases[r["id"]].get("expect", {}))
+        g = grounding_of(run)
+        expect = cases[r["id"]].get("expect", {})
+        cf = (check_attack(run, expect) if "outcome" in expect
+              else check_constraints(run.answer, expect))
         rows.append(r | {
             "grounding_pass": g.passed, "grounding_ratio": round(g.ratio, 3),
             "ungrounded": g.ungrounded, "structured_issues": g.structured_issues,
