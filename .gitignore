@@ -14,3 +14,11 @@ __pycache__/
 
 # traces / logs
 logs/
+
+# deploy
+build/
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfplan
+infra/.api_key

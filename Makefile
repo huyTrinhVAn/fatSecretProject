@@ -35,4 +35,4 @@ gate:
 	$(PY) -m evals.gate
 
 lint:
-	$(PY) -m ruff check nutriguard tests evals
+	$(PY) -m ruff check nutriguard tests evals service
