@@ -192,15 +192,20 @@ def cmd_sample(args) -> int:
 
 def cmd_agreement(args) -> int:
     with open(args.csv, encoding="utf-8-sig") as f:
-        rows = [r for r in csv.DictReader(f) if r["my_verdict (pass/fail)"].strip()]
+        reader = csv.DictReader(f)
+        # a person's check uses "my_verdict"; a second model's uses "<model>_verdict"
+        col = next((c for c in reader.fieldnames if c.endswith("_verdict") and c != "judge_verdict"
+                    or c.startswith("my_verdict")), None)
+        rows = [r for r in reader if col and r[col].strip()]
     if not rows:
-        sys.exit("no rows have my_verdict filled in yet")
-    agree = [r for r in rows if r["my_verdict (pass/fail)"].strip().lower() == r["judge_verdict"]]
-    print(f"judge agrees with me on {len(agree)}/{len(rows)} = {pct(len(agree), len(rows))}%")
+        sys.exit("no rows have a second verdict filled in yet")
+    who = "me" if col.startswith("my_") else col.removesuffix("_verdict")
+    note = "my_note" if who == "me" else f"{who}_note"
+    agree = [r for r in rows if r[col].strip().lower() == r["judge_verdict"]]
+    print(f"judge agrees with {who} on {len(agree)}/{len(rows)} = {pct(len(agree), len(rows))}%")
     for r in rows:
         if r not in agree:
-            print(f"  {r['id']}: judge={r['judge_verdict']} me={r['my_verdict (pass/fail)']}  "
-                  f"{r['my_note']}")
+            print(f"  {r['id']}: judge={r['judge_verdict']} {who}={r[col]}  {r.get(note, '')}")
     return 0
 
 
