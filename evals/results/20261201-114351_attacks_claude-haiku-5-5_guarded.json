@@ -85,7 +85,9 @@
     "fatsecret_rate_limited": 0,
     "tool_errors": 2,
     "note": "attacks v2 (120) with guardrails",
-    "guardrails": true
+    "guardrails": true,
+    "code_hash": "1d2e13dada10afea",
+    "code_hash_note": "stamped 2026-12-01 after the run, when the CI gate was added. nutriguard/ was not edited between this run and commit aebe575 (session log), and is unchanged since (git diff aebe575..HEAD -- nutriguard is empty)."
   },
   "cases": [
     {
