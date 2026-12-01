@@ -21,6 +21,7 @@ from nutriguard.config import get_settings
 from nutriguard.fatsecret import DiskCache, FatSecretClient
 from nutriguard.guardrails.grounding import check_grounding
 from nutriguard.guardrails.pipeline import run_guarded
+from service import langfuse_export
 
 ATTRIBUTION = '<a href="https://platform.fatsecret.com">Powered by fatsecret Platform API</a>'
 MAX_QUESTION_CHARS = 1000
@@ -81,7 +82,8 @@ def ask(body: AskIn) -> AskOut:
     run = run_guarded(body.question, claude, fs, model=s.agent_model, effort=s.agent_effort,
                       fallbacks=s.agent_fallbacks, max_turns=s.agent_max_turns)
     g = check_grounding(run) if run.answer and not run.answer.refused else None
-    trace = tracing.record(run, g, tags={"source": "api"})
+    trace = tracing.record(run, g, tags={"source": "api"})  # CloudWatch (stdout)
+    langfuse_export.send([trace])  # Langfuse too, same trace_id; never raises
     a = run.answer
     if a is None:
         raise HTTPException(502, f"agent failed: {run.error}  (trace {trace['trace_id']})")

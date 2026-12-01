@@ -33,3 +33,8 @@ variable "reserved_concurrency" {
   type        = number
   default     = -1
 }
+
+variable "langfuse_host" {
+  type    = string
+  default = "https://cloud.langfuse.com" # EU region
+}

@@ -287,6 +287,9 @@ def main(argv=None) -> int:
     out.write_text(json.dumps({"summary": summary, "cases": rows}, indent=2, ensure_ascii=False),
                    encoding="utf-8")
     print(f"\nsaved {out}")
+    from evals.langfuse_backfill import send_new  # Langfuse, if keys are set
+
+    send_new()
     return 0
 
 

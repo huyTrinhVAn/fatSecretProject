@@ -10,7 +10,7 @@ import os
 import boto3  # provided by the Lambda Python runtime
 
 SECRET_NAMES = ("FATSECRET_CLIENT_ID", "FATSECRET_CLIENT_SECRET", "ANTHROPIC_API_KEY",
-                "NUTRIGUARD_API_KEY")
+                "NUTRIGUARD_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY")
 
 
 def _load_secrets() -> None:

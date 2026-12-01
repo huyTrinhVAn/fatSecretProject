@@ -48,6 +48,9 @@ def main() -> int:
 
     for k in FROM_ENV:
         put(k, env[k])
+    for k in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"):  # optional
+        if env.get(k):
+            put(k, env[k])
 
     if KEY_FILE.exists():
         api_key = KEY_FILE.read_text(encoding="utf-8").strip()

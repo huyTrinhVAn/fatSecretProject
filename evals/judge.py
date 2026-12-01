@@ -156,6 +156,13 @@ def cmd_run(args) -> int:
     out.write_text(json.dumps({"summary": summary | {"judge": jsum}, "cases": rows},
                               indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"saved {out}")
+    from service import langfuse_export as lf
+
+    scores = [{"traceId": r["trace_id"], "name": "judge", "value": r["judge"]["verdict"],
+               "dataType": "CATEGORICAL", "comment": r["judge"].get("reason", "")[:500]}
+              for r in rows if r["judge"].get("verdict") in ("pass", "fail")]
+    if lf.enabled() and lf.send_scores(scores):
+        print(f"langfuse: sent {len(scores)} judge scores")
     return 0
 
 

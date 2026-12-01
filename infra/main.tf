@@ -234,11 +234,12 @@ resource "aws_lambda_function" "api" {
 
   environment {
     variables = {
-      SSM_PREFIX   = var.ssm_prefix
-      TRACE_SINK   = "stdout"
-      CACHE_DIR    = "/tmp/fatsecret"
-      AGENT_MODEL  = var.agent_model
-      AGENT_EFFORT = "medium"
+      SSM_PREFIX    = var.ssm_prefix
+      TRACE_SINK    = "stdout"
+      CACHE_DIR     = "/tmp/fatsecret"
+      AGENT_MODEL   = var.agent_model
+      AGENT_EFFORT  = "medium"
+      LANGFUSE_HOST = var.langfuse_host # keys come from SSM
     }
   }
 
