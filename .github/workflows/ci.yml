@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+
+      - name: Lint
+        run: python -m ruff check nutriguard tests evals
+
+      # Offline: fatsecret and Claude are faked; live tests are deselected by default.
+      - name: Unit tests
+        run: python -m pytest -q
+
+      # Offline gate: guardrail regression + latency, and thresholds/freshness of the
+      # committed eval results (live evals run locally: fatsecret Basic needs an
+      # allow-listed IP, and each run costs API credit).
+      - name: Eval gate
+        run: python -m evals.gate

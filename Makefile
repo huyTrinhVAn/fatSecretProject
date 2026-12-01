@@ -4,7 +4,7 @@ else
 PY := .venv/bin/python
 endif
 
-.PHONY: venv install test test-live ask trace eval lint
+.PHONY: venv install test test-live ask trace eval gate lint
 
 venv:
 	python -m venv .venv
@@ -29,6 +29,10 @@ trace:
 # make eval   |   make eval ARGS="--model claude-sonnet-5-5 --ids g001,g002"
 eval:
 	$(PY) -m evals.run_eval $(ARGS)
+
+# offline CI gate (same as GitHub Actions): guard regression, latency, result thresholds
+gate:
+	$(PY) -m evals.gate
 
 lint:
 	$(PY) -m ruff check nutriguard tests evals

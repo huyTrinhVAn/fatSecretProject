@@ -19,6 +19,7 @@ from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
+from evals.codehash import code_hash
 from nutriguard import tracing
 from nutriguard.__main__ import build
 from nutriguard.agent import run_agent
@@ -277,6 +278,7 @@ def main(argv=None) -> int:
     )
     summary["note"] = args.note
     summary["guardrails"] = args.guardrails
+    summary["code_hash"] = code_hash()
     print_report(summary, rows)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
